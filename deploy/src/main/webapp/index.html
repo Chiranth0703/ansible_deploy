@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Discover New Zealand</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f8fb;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter:blur(8px);
+    }
+
+    nav h1{
+      color:#fff;
+      font-size:28px;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#fff;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00d9ff;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1507699622108-4be3abd695ad?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content{
+      color:white;
+      max-width:900px;
+      animation:fadeIn 1.5s ease;
+    }
+
+    .hero-content h2{
+      font-size:70px;
+      margin-bottom:20px;
+      text-transform:uppercase;
+      letter-spacing:3px;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      line-height:1.7;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border:none;
+      background:#00b7ff;
+      color:white;
+      font-size:18px;
+      border-radius:40px;
+      cursor:pointer;
+      transition:0.4s;
+      text-decoration:none;
+    }
+
+    .btn:hover{
+      background:white;
+      color:#111;
+      transform:translateY(-3px);
+    }
+
+    /* SECTION COMMON */
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#003049;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+      font-size:18px;
+    }
+
+    /* ABOUT */
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .about-text h3{
+      font-size:38px;
+      margin-bottom:20px;
+      color:#003049;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#444;
+      margin-bottom:20px;
+      font-size:17px;
+    }
+
+    /* DESTINATIONS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      margin-bottom:15px;
+      color:#003049;
+      font-size:24px;
+    }
+
+    .card-content p{
+      color:#555;
+      line-height:1.7;
+    }
+
+    /* STATS */
+
+    .stats{
+      background:#003049;
+      color:white;
+    }
+
+    .stats-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+      text-align:center;
+    }
+
+    .stat-box h2{
+      font-size:55px;
+      color:#00d9ff;
+      margin-bottom:10px;
+    }
+
+    .stat-box p{
+      font-size:20px;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      border-radius:15px;
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#001d2e;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    footer p{
+      letter-spacing:1px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-content h2{
+        font-size:48px;
+      }
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero-content h2{
+        font-size:36px;
+      }
+
+      .hero-content p{
+        font-size:16px;
+      }
+
+      .section-title h2{
+        font-size:32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <h1>NEW ZEALAND</h1>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h2>Discover New Zealand</h2>
+
+      <p>
+        Experience breathtaking mountains, crystal-clear lakes,
+        rich Māori culture, thrilling adventures, and some of
+        the world's most stunning landscapes.
+      </p>
+
+      <a href="#about" class="btn">Explore Now</a>
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About New Zealand</h2>
+      <p>The Land of Adventure & Natural Beauty</p>
+    </div>
+
+    <div class="about">
+
+      <img src="https://images.unsplash.com/photo-1469521669194-babb45599def?q=80&w=1200&auto=format&fit=crop" alt="New Zealand">
+
+      <div class="about-text">
+
+        <h3>Nature Like Never Before</h3>
+
+        <p>
+          New Zealand is famous for its majestic mountains,
+          beautiful beaches, glaciers, volcanoes, and lush green
+          valleys. Located in the southwestern Pacific Ocean,
+          it is one of the most scenic countries in the world.
+        </p>
+
+        <p>
+          From adrenaline-pumping adventures in Queenstown to
+          peaceful landscapes in Milford Sound, New Zealand
+          offers unforgettable experiences for every traveler.
+        </p>
+
+        <a href="#" class="btn">Learn More</a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DESTINATIONS -->
+
+  <section id="destinations">
+
+    <div class="section-title">
+      <h2>Top Destinations</h2>
+      <p>Explore the most iconic places in New Zealand</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1502784444185-1d7fe9d61c0d?q=80&w=1200&auto=format&fit=crop" alt="Queenstown">
+
+        <div class="card-content">
+          <h3>Queenstown</h3>
+
+          <p>
+            Known as the adventure capital of the world,
+            Queenstown offers bungee jumping, skiing,
+            skydiving, and breathtaking lake views.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519985176271-adb1088fa94c?q=80&w=1200&auto=format&fit=crop" alt="Milford Sound">
+
+        <div class="card-content">
+          <h3>Milford Sound</h3>
+
+          <p>
+            One of New Zealand’s most famous natural attractions,
+            featuring dramatic cliffs, waterfalls, and fjords.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?q=80&w=1200&auto=format&fit=crop" alt="Auckland">
+
+        <div class="card-content">
+          <h3>Auckland</h3>
+
+          <p>
+            A vibrant city surrounded by harbors and volcanic
+            landscapes, blending modern culture with nature.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="stats-container">
+
+      <div class="stat-box">
+        <h2>15+</h2>
+        <p>National Parks</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>100%</h2>
+        <p>Adventure Filled</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>700+</h2>
+        <p>Beautiful Beaches</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>5M</h2>
+        <p>Friendly People</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+
+    <div class="section-title">
+      <h2>Photo Gallery</h2>
+      <p>Some breathtaking views from New Zealand</p>
+    </div>
+
+    <div class="gallery">
+
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+
+      <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>© 2026 Discover New Zealand | Designed with ❤️</p>
+  </footer>
+
+</body>
+</html>
